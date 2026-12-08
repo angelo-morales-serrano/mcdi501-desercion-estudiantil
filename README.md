@@ -23,7 +23,7 @@ remuestreo (S2) y el modelamiento predictivo (S3). Es un estudio observacional: 
  
 - 4.424 estudiantes de una institución de educación superior de Portugal.
 - 36 variables (demográficas, socioeconómicas, macroeconómicas y de desempeño en los dos primeros semestres) más el objetivo `Target` (Dropout / Enrolled / Graduate).
-- El archivo original está en `data/raw/cs-training.csv` (separador `;`), sin modificar. Su huella SHA-256 está en `data/raw/CHECKSUMS.txt` y la cita completa en [`data/README.md`](data/README.md).
+- El archivo original está en `data/raw/students_dropout_academic_success.csv` (separador `;`), sin modificar. Su huella SHA-256 está en `data/raw/CHECKSUMS.txt` y la cita completa en [`data/README.md`](data/README.md).
 - El significado y el tipo estadístico de cada variable están en [`docs/diccionario_variables.md`](docs/diccionario_variables.md).
 Decisiones de preparación (detalle en el notebook de la Formativa 1):
  
@@ -50,7 +50,7 @@ requirements.txt                  dependencias directas con versión fija
 .gitignore
 data/
   README.md                       fuente, cita y licencia del dataset
-  raw/cs-training.csv             datos originales de UCI (4.424 × 37, separador ';')
+  raw/students_dropout_academic_success.csv             datos originales de UCI (4.424 × 37, separador ';')
   raw/CHECKSUMS.txt               SHA-256 del archivo original
   processed/                      versión con faltantes MCAR (el notebook la lee; si no existe, la genera)
 docs/

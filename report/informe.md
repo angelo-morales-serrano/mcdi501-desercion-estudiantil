@@ -67,7 +67,7 @@ Para simular datos faltantes completamente al azar (MCAR), se ocultaron 436 punt
 
 Después de la simulación quedaron 3.194 valores observados en cada una de esas dos variables. Sus medias se calcularon con los valores disponibles. Para la edad al ingreso y la proporción de abandono se utilizaron los 3.630 estudiantes, ya que ambas variables conservaron todos sus registros.
 
-Los datos y sus definiciones se pueden consultar en el [archivo original](../data/raw/cs-training.csv) y en el [diccionario de variables](../docs/diccionario_variables.md).
+Los datos y sus definiciones se pueden consultar en el [archivo original](../data/raw/students_dropout_academic_success.csv) y en el [diccionario de variables](../docs/diccionario_variables.md).
 
 ## 5. Análisis exploratorio de datos
 

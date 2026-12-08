@@ -1,6 +1,6 @@
 # Diccionario de variables
  
-Variables de `data/raw/cs-training.csv`: archivo original *Predict Students' Dropout and Academic Success* (Realinho et al., 2021; UCI Machine Learning Repository, id 697). Tiene 4.424 filas × 37 columnas, separador `;`, sin faltantes ni filas duplicadas. Cada fila es un estudiante de pregrado de un instituto politécnico de Portugal (ingresos entre 2008/09 y 2018/19).
+Variables de `data/raw/students_dropout_academic_success.csv`: archivo original *Predict Students' Dropout and Academic Success* (Realinho et al., 2021; UCI Machine Learning Repository, id 697). Tiene 4.424 filas × 37 columnas, separador `;`, sin faltantes ni filas duplicadas. Cada fila es un estudiante de pregrado de un instituto politécnico de Portugal (ingresos entre 2008/09 y 2018/19).
  
 Sobre esa base, `formativa-1/Formativa1_Desercion_Codigo.ipynb` genera `data/processed/estudiantes_mcar.csv` (3.630 filas × 38 columnas): deja solo Dropout y Graduate, agrega la variable `desercion` y borra el 12 % de dos variables bajo un mecanismo MCAR (sección 7).
  
