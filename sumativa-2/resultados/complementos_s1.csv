@@ -1,0 +1,7 @@
+variable,n,media,mediana,asimetria,ic_lo,ic_hi,curtosis_exceso,tipo
+Edad al ingreso,3630,23.4612,20,1.99072,1.87568,2.11063,3.80305,forma
+Puntaje de admisión,3194,127.175,126.5,0.480688,0.38526,0.576729,0.545104,forma
+Nota 1.er sem.,3194,10.6067,12.4,-1.48773,-1.5892,-1.39292,0.608091,forma
+Nota 1.er sem. (> 0),2640,12.8325,12.75,0.299604,0.200568,0.400929,0.082313,forma
+Edad al ingreso,,,20,,20,20,,mediana_edad_ic
+Aranceles × abandono,,0.442138,,,0.421811,0.462032,,v_cramer_aranceles

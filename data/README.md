@@ -13,7 +13,7 @@
 | `raw/` | Dataset original, sin modificar. |
 | `processed` | Datos derivados generados por los notebooks. |
 
-## Archivo original (`raw/cs-training.csv`)
+## Archivo original (`raw/students_dropout_academic_success.csv`)
 - 4.424 registros de estudiantes de pregrado de una institución de educación superior de Portugal.
 - 37 columnas: 36 variables (demográficas, socioeconómicas y académicas de 1er y 2do semestre) y la variable objetivo `Target` (`Dropout`, `Enrolled`, `Graduate`)
 - Separador `;`, codificación UTF-8. No tiene valores faltantes.
@@ -22,5 +22,5 @@
 # Cómo cargar los datos
 ```python
 import pandas as pd
-df = pd.read_csv("data/raw/cs-training.csv", sep=";")
+df = pd.read_csv("data/raw/students_dropout_academic_success.csv", sep=";")
 ```
