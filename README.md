@@ -37,7 +37,7 @@ Decisiones de preparación (detalle en el notebook de la Formativa 1):
 | Evaluación | Qué se entrega | Fecha (23:59) | Peso |
 |---|---|---|---|
 | Sumativa 1 | Informe técnico de avance: EDA e inferencia | mié 2 dic 2026 | 20 % |
-| Sumativa 2 | Validación, simulación y remuestreo | dom 6 dic 2026 | 20 % |
+| Sumativa 2 | Validación, simulación y remuestreo | mié 9 dic 2026 | 20 % |
 | Sumativa 3 | Modelamiento predictivo integrado | dom 13 dic 2026 | 60 % |
 | Formativas 1 y 2 | Informe 1 + foro · modelamiento predictivo | dom 13 dic 2026 | 0 % |
  
