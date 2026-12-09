@@ -3,6 +3,7 @@
 % ===================== Codificación y fuentes =====================
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 
 % ===================== Página y utilidades ========================
 \usepackage[left=2.3cm,right=2.3cm,top=2.2cm,bottom=2.2cm]{geometry}
@@ -127,7 +128,7 @@ Para seis parámetros (edad, admisión y nota medias, proporción de abandono, d
 Parámetro & Estimación & IC clásico & IC percentil & IC BCa \\
 \midrule
 Edad media & 23,46 & [23,21; 23,72] & [23,21; 23,72] & [23,21; 23,72] \\
-Admisión media & 127,17 & [126,67; 127,68] & [126,66; 127,67] & [126,66; 127,66] \\
+Admisión media & 127,18 & [126,67; 127,68] & [126,66; 127,67] & [126,66; 127,66] \\
 Nota 1.er sem. media & 10,61 & [10,43; 10,78] & [10,43; 10,78] & [10,43; 10,78] \\
 Proporción de abandono & 0,391 & [0,376; 0,407] & [0,376; 0,407] & [0,376; 0,407] \\
 Dif. medias admisión & $-$3,79 & [$-$4,84; $-$2,74] & [$-$4,82; $-$2,76] & [$-$4,81; $-$2,75] \\
@@ -175,11 +176,11 @@ MCAR nota 1.er sem. & 0,51 & 0,475 & 0,461 & 0,464 \\
 \end{tabularx}
 
 \smallskip
-{\footnotesize\textit{Nota.} Elaboración propia. El $p$ de permutación mínimo es $1/10.001$; es una cota, no un valor exacto.\par}
+{\footnotesize\textit{Nota.} Elaboración propia. Con 10.000 permutaciones, $1/10.001$ es el menor valor que puede devolver el estimador ajustado.\par}
 \end{minipage}
 \end{center}
 
-En la $t$ de Welch del puntaje de admisión y en el $\chi^2$ de los aranceles ninguna permutación alcanza el valor observado (el máximo $|t|$ permutado es 4,51 y el máximo $\chi^2$, 15,36), así que el $p$ queda en su cota de $1/10.001$; la conclusión coincide con la paramétrica. La permutación confirma que la asociación de los aranceles existe; su magnitud es moderada, con una V de Cramér de 0,44 (IC bootstrap [0,42; 0,46]; Cohen, 1988). En las verificaciones MCAR la permutación (0,639 y 0,461) coincide con Fisher (0,638 y 0,464) y con el $p$ de la S1; el de Yates es algo más conservador. Se recomienda reportar el $p$ paramétrico junto con la permutación y usar Fisher o permutación en subgrupos pequeños (una carrera tiene solo 9 estudiantes).
+En la $t$ de Welch del puntaje de admisión y en el $\chi^2$ de los aranceles ninguna permutación alcanza el valor observado (el máximo $|t|$ permutado es 4,51 y el máximo $\chi^2$, 15,36), por lo que ambas pruebas dan $p_{\mathrm{perm}}=1/10.001$. Coinciden en el rechazo al nivel del 5\,\%; la simulación carece de resolución para distinguir valores $p$ tan pequeños como los paramétricos. La permutación confirma que la asociación de los aranceles existe; su magnitud es moderada, con una V de Cramér de 0,44 (IC bootstrap [0,42; 0,46]; Cohen, 1988). En las verificaciones MCAR la permutación (0,639 y 0,461) coincide con Fisher (0,638 y 0,464) y con el $p$ de la S1; el de Yates es algo más conservador. Se recomienda reportar el $p$ paramétrico junto con la permutación y usar Fisher o permutación en subgrupos pequeños (una carrera tiene solo 9 estudiantes).
 
 \begin{figure}[!t]
 \centering
@@ -229,9 +230,9 @@ Tres correlaciones son robustas: las aprobadas del primer semestre con el abando
 \end{figure}
 
 \section{Simulación Monte Carlo basada en parámetros de S1}
-Siguiendo la lógica muestrear--transformar--agregar (Maidana, 2026c), se simuló una cohorte de 400 estudiantes (unos 4.424 en 11 años de ingreso) con $R = 20.000$ iteraciones, usando solo parámetros de la S1 y dos modelos: A, con la fracción de estudiantes con atraso y la tasa de abandono con y sin atraso; y B, con los tres tramos de asignaturas aprobadas del primer semestre (composición con distribución de Dirichlet y una tasa por tramo). En cada iteración los parámetros se extraen de su normal de Wald truncada a $[0,1]$ y luego se simula la cohorte.
+Siguiendo la lógica muestrear--transformar--agregar (Maidana, 2026c), se simuló una cohorte de 400 estudiantes (unos 4.424 en 11 años de ingreso) con $R = 20.000$ iteraciones, usando solo parámetros de la S1 y dos modelos: A, con la fracción de estudiantes con atraso y la tasa de abandono con y sin atraso; y B, con los tres tramos de asignaturas aprobadas del primer semestre (composición con distribución de Dirichlet y una tasa por tramo). En cada iteración se generan las tasas mediante una aproximación normal de Wald y se limitan a $[0,1]$. En B, la composición se sortea de una Dirichlet con conteos de S1 (1.035, 818 y 1.777).
 
-Ambos modelos reproducen la tasa de la S1 (39,2\,\% y 39,1\,\%; error de Monte Carlo de 0,02 puntos). Sin embargo, el 95\,\% de las cohortes queda entre 34,25\,\% y 44,25\,\% (modelo A), una banda mucho más ancha que el IC de la S1: solo el 45\,\% de las cohortes cae dentro de él. La razón es que una cohorte finita suma su propio azar: el 92\,\% de la varianza (90\,\% en el modelo B) se debe a ese azar y no a la incertidumbre de los parámetros. La probabilidad de superar el 45\,\% es de 1,5\,\% (A) y 1,2\,\% (B), y la de llegar al 43\,\% o más, de 7,5\,\% y 7,2\,\%. La media acumulada (Maidana, 2026a) converge hacia 1.000 iteraciones; para estimarla con un error de 0,1 punto bastan unas 2.500.
+Ambos modelos reproducen la tasa de la S1 (39,2\,\% y 39,1\,\%; error de Monte Carlo de 0,02 puntos). Sin embargo, el 95\,\% de las cohortes queda entre 34,25\,\% y 44,25\,\% (modelo A), una banda mucho más ancha que el IC de la S1: solo el 45\,\% de las cohortes cae dentro de él. La razón es que una cohorte finita suma su propio azar: el 92\,\% de la varianza (90\,\% en el modelo B) se debe a ese azar y no a la incertidumbre de los parámetros. La probabilidad de alcanzar o superar el 45\,\% es de 1,5\,\% (A) y 1,2\,\% (B), y la de llegar al 43\,\% o más, de 7,5\,\% y 7,2\,\%. La media acumulada (Maidana, 2026a) converge hacia 1.000 iteraciones; para estimarla con un error de 0,1 punto bastan unas 2.500.
 
 \begin{figure}[!t]
 \centering
@@ -242,7 +243,7 @@ Ambos modelos reproducen la tasa de la S1 (39,2\,\% y 39,1\,\%; error de Monte C
 \includegraphics[width=0.72\linewidth]{../fig_s2_montecarlo.png}
 \end{figure}
 
-\textbf{Sensibilidad.} El tramo de 0 a 3 asignaturas aprobadas aporta el 64\,\% de los abandonos esperados. El parámetro más influyente sobre $P(\text{tasa} \ge 45\,\%)$ es la tasa de abandono de quienes están al día, que va de 0,15\,\% a 3,87\,\% entre los extremos de su IC, y el atraso pesa menos porque afecta a pocos estudiantes (13,4\,\%). Cada punto porcentual de estudiantes con atraso suma unos 0,63 puntos a la tasa. En un escenario de apoyo en que el 20\,\% del tramo de 0 a 3 pasa al de 4 a 5, la tasa esperada baja a 36,2\,\%; es un límite optimista y no causal.
+\textbf{Sensibilidad.} El tramo de 0 a 3 asignaturas aprobadas aporta el 64\,\% de los abandonos esperados. El parámetro más influyente sobre $P(\text{tasa} \ge 45\,\%)$ es la tasa de abandono de quienes están al día. Al mover esa tasa entre los extremos de su IC, la probabilidad de alcanzar el umbral pasa de 0,15\,\% a 3,87\,\%, y el atraso pesa menos porque afecta a pocos estudiantes (13,4\,\%). Cada punto porcentual de estudiantes con atraso suma unos 0,63 puntos a la tasa. En un escenario de apoyo en que el 20\,\% del tramo de 0 a 3 pasa al de 4 a 5, la tasa esperada baja a 36,2\,\%; es un límite optimista y no causal.
 
 \begin{figure}[!t]
 \centering
@@ -254,9 +255,9 @@ Ambos modelos reproducen la tasa de la S1 (39,2\,\% y 39,1\,\%; error de Monte C
 \end{figure}
 
 \section{Análisis de robustez}
-\textbf{Jackknife e influencia.} Los errores estándar clásico, bootstrap y jackknife coinciden dentro de $\pm1\,\%$ y el sesgo jackknife es 0. La influencia se concentra en los 389 estudiantes de 35 años o más: elevan la edad media de 21,21 a 23,46 (la mediana es 20); sin ellos, la diferencia de admisión ($-3{,}83$), el riesgo relativo (3,21) y la correlación de las aprobadas ($-0{,}60$) se mantienen.
+\textbf{Jackknife e influencia.} Para las tres medias y la proporción, los errores estándar clásico, bootstrap y jackknife coinciden dentro de $\pm1\,\%$ y el sesgo jackknife es prácticamente nulo. La influencia se concentra en los 389 estudiantes de 35 años o más: elevan la edad media de 21,21 a 23,46 (la mediana es 20); sin ellos, la diferencia de admisión ($-3{,}83$), el riesgo relativo (3,21) y la correlación de las aprobadas ($-0{,}60$) se mantienen.
 
-\textbf{Atípicos y estimadores robustos.} La diferencia de admisión se sostiene sin atípicos ($t=-7{,}59$), con Yuen ($t=-6{,}54$; Yuen, 1974) y con Mann-Whitney ($p=1{,}9\times10^{-13}$), aunque el efecto es pequeño ($d=-0{,}26$, según Cohen, 1988; la probabilidad de que un desertor tenga menor puntaje que un titulado es 0,577). Los 554 ceros de la nota del primer semestre significan ``sin nota'': sin ellos la media sube de 10,61 a 12,83 y la correlación con el abandono baja de $-0{,}52$ a $-0{,}34$. Si la celda de 29 titulados con atraso se duplicara, el riesgo relativo bajaría de 3,07 a 2,89.
+\textbf{Atípicos y estimadores robustos.} La diferencia de admisión se sostiene sin atípicos ($t=-7{,}59$), con Yuen ($t=-6{,}54$; Yuen, 1974) y con Mann-Whitney ($p=1{,}9\times10^{-13}$), aunque el efecto es pequeño ($d=-0{,}26$, según Cohen, 1988; la probabilidad de que un desertor tenga menor puntaje que un titulado es 0,577). Los 554 ceros corresponden a estudiantes sin asignaturas aprobadas. En 281 casos hubo cero evaluaciones y en 273 hubo al menos una. Al restringir el análisis a notas positivas, la media pasa de 10,61 a 12,83 y la correlación se atenúa de $-0{,}52$ a $-0{,}34$. Si la celda de 29 titulados con atraso se duplicara, el riesgo relativo bajaría de 3,07 a 2,89.
 
 \textbf{Datos sintéticos y faltantes.} El error de tipo I de Welch queda entre 0,046 y 0,053 con distribuciones Normal, Gamma, $t$ de 3 grados de libertad y empírica; su potencia para $d=0{,}26$ es de 25\,\% a 30\,\% con 50 por grupo y de 74\,\% a 77\,\% con 200. La cobertura del IC $t$ de la edad es 90,3\,\%, 93,5\,\% y 94,6\,\% con $n=$ 20, 50 y 100. Con MCAR el análisis de casos completos no tiene sesgo; con MNAR (faltan más los puntajes bajos) la media de admisión se sesga $+1{,}39$ puntos y la diferencia entre grupos $+0{,}53$.
 
@@ -299,7 +300,7 @@ Imputación de faltantes & MNAR sesga la media en $+1{,}39$ & Cautela \\
 \end{center}
 
 \section{Preparación para la Sumativa 3}
-Los resultados validados (tablas completas y recomendaciones) están en \texttt{resultados\_validados.md} y en la carpeta \texttt{resultados/} de \texttt{sumativa-2/}. Para la S3 se recomienda: (1) priorizar como predictores las aprobadas de ambos semestres, la edad y los aranceles, y tratar el puntaje de admisión como un predictor débil; (2) controlar la colinealidad entre las aprobadas de ambos semestres; (3) codificar la nota 0 como ``sin nota''; (4) evaluar la imputación bajo MAR y MNAR; (5) reportar intervalos bootstrap de las métricas; y (6) tener presente la baja potencia en subgrupos y que los hallazgos son asociaciones: el atraso en los aranceles puede ser consecuencia del abandono.
+Los resultados validados (tablas completas y recomendaciones) están en \texttt{resultados\_validados.md} y en la carpeta \texttt{resultados/} de \texttt{sumativa-2/}. Para la S3 se recomienda: (1) para alertas al cierre del primer semestre, usar edad y aprobadas de ese semestre e incluir aranceles solo si el estado de pago ya estaba registrado, y tratar el puntaje de admisión como un predictor débil; (2) reservar las aprobadas del segundo semestre para predicciones posteriores y controlar su colinealidad; (3) conservar la nota original y evaluar un indicador de cero junto al número de evaluaciones; (4) evaluar la imputación bajo MAR y MNAR; (5) reportar intervalos bootstrap de las métricas; y (6) tener presente la baja potencia en subgrupos y que los hallazgos son asociaciones: el atraso en los aranceles puede ser consecuencia del abandono.
 
 \subsection*{Notebook, repositorio y uso de inteligencia artificial}
 \begin{itemize}[nosep]
