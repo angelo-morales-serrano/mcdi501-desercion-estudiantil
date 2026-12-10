@@ -24,7 +24,7 @@ Los tres tipos de intervalo coinciden: el mayor desplazamiento entre el IC clás
 | MCAR admisión | 0,19 | 0,6622 | 0,6387 | 0,6382 |
 | MCAR nota 1.er sem. | 0,51 | 0,4754 | 0,4609 | 0,4641 |
 
-El p de permutación mínimo posible es 1/10.001 = 1,00e-04; no es un valor exacto sino una cota. Con las verificaciones MCAR, el p de permutación y el de Fisher coinciden entre sí y con el paramétrico (Yates), que es algo más conservador.
+El p de permutación mínimo posible es 1/10.001 = 1,00e-04. Con cero permutaciones tan extremas como la observada, el estimador ajustado alcanza esa resolución mínima. Con las verificaciones MCAR, el p de permutación y el de Fisher coinciden entre sí y con el paramétrico (Yates), que es algo más conservador.
 
 ## 3. Correlaciones de Spearman con IC bootstrap
 
@@ -40,7 +40,7 @@ El p de permutación mínimo posible es 1/10.001 = 1,00e-04; no es un valor exac
 
 - **Estudiantes de 35 años o más (n = 389):** elevan la edad media de 21,21 a 23,46 (la mediana es 20).
 - **29 titulados con aranceles atrasados:** si esa celda se duplicara, el riesgo relativo bajaría de 3,07 a 2,89.
-- **554 notas iguales a 0 en el primer semestre:** significan «sin nota»; sin ellas la media sube de 10,61 a 12,83.
+- **554 notas iguales a 0 en el primer semestre:** todos registran cero asignaturas aprobadas. Hubo 281 casos sin evaluaciones y 273 con al menos una. Al restringir el análisis a notas positivas, la media pasa de 10,61 a 12,83.
 - **152 estudiantes sin asignaturas inscritas en ambos semestres:** abandonan el 50,7 %.
 - **`Application order` = 0** en 1 registro, distinto de lo que documenta UCI.
 
@@ -60,7 +60,7 @@ El p de permutación mínimo posible es 1/10.001 = 1,00e-04; no es un valor exac
 | Proporción de abandono (39,1 %) | IC clásico, percentil y BCa coinciden; jackknife sin sesgo; el MC da 39,2 % | Robusto |
 | Puntaje medio de admisión (127,2) | IC estables entre métodos; sin atípicos relevantes (58 de 3.194) | Robusto |
 | Edad media (23,46) | IC estable, pero la media la arrastran los 389 estudiantes de 35+: sin ellos 21,21; mediana 20 | Robusto con matices |
-| Nota media del 1.er semestre (10,61) | 554 ceros equivalen a «sin nota»: sin ellos 12,83; Spearman con el abandono pasa de -0,52 a -0,34 | Requiere cautela |
+| Nota media del 1.er semestre (10,61) | 554 ceros con cero asignaturas aprobadas (273 con evaluaciones); entre las notas positivas la media es 12,83; Spearman con el abandono pasa de -0,52 a -0,34 | Requiere cautela |
 | Diferencia de admisión (−3,79) | Rechazo con Welch, sin atípicos, Yuen, Mann-Whitney y permutación; efecto pequeño (d = -0,26); el MNAR sesga +0,53 | Robusto con matices |
 | Riesgo relativo de aranceles (3,07) | p de permutación mínimo y Fisher coinciden; con la celda de 29 duplicada baja a 2,89; sin 35+ sube a 3,21; asociación, no causa | Robusto con matices |
 | Correlaciones (aprobadas, edad, aprobadas 1.º–2.º) | Tres de cinco son robustas (CV menor que 5 %); admisión estable pero débil | Robusto |
@@ -70,9 +70,9 @@ El p de permutación mínimo posible es 1/10.001 = 1,00e-04; no es un valor exac
 
 ## 7. Recomendaciones para la Sumativa 3
 
-1. **Predictores:** priorizar las asignaturas aprobadas del 1.er y 2.º semestre, la edad y el estado de los aranceles. El puntaje de admisión es un predictor débil (ρ = -0,13) y las variables macroeconómicas no aportan (la inflación es inestable).
+1. **Predictores:** para alertas al cierre del primer semestre, usar la edad y las asignaturas aprobadas hasta esa fecha. Incluir el estado de los aranceles solo si estaba registrado al emitir la alerta. Reservar las aprobadas del segundo semestre para predicciones posteriores. El puntaje de admisión es un predictor débil (ρ = -0,13) y la asociación observada con la inflación es inestable.
 2. **Colinealidad:** las asignaturas aprobadas del 1.er y 2.º semestre se correlacionan en 0,91; usar regularización o una sola de ellas.
-3. **Nota igual a 0:** codificarla como «sin nota», con un indicador aparte, y no como una calificación.
+3. **Nota igual a 0:** conservar la nota original y evaluar un indicador de cero junto con el número de evaluaciones.
 4. **Imputación:** evaluarla contra los valores originales guardados bajo MAR y MNAR, no solo MCAR; con MNAR el sesgo de la media de admisión llega a +1,39 puntos.
 5. **Incertidumbre de las métricas:** reportar intervalos bootstrap de las métricas de los modelos y usar validación cruzada estratificada.
 6. **Potencia e interpretación:** la potencia es baja en subgrupos pequeños (con 50 por grupo es de 25 % para un efecto de d = 0,26; una carrera tiene solo 9 estudiantes). Los hallazgos son asociaciones, no efectos causales; en particular, el atraso en los aranceles puede ser consecuencia del abandono.
