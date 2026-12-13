@@ -114,7 +114,7 @@ Presentación:        & \proyVideo \\
 \pagenumbering{arabic}
 
 \section*{Resumen ejecutivo}
-Con los 3.630 estudiantes con desenlace conocido (39,1\,\% de abandono), construimos un modelo de alerta temprana que usa solo información disponible \textbf{al cierre del primer semestre}, como pidió la retroalimentación de la S1. Primero imputamos el 12\,\% de faltantes MCAR de la S1 con regresión lineal múltiple; la nota del primer semestre se imputó en dos partes, porque la S2 mostró que una nota 0 equivale a «sin nota». Contra los valores reales guardados en la S1, la regresión reduce el error frente a la mediana en 19\,\% (admisión) y en 82\,\% (nota). Luego comparamos tres modelos logísticos. El final, elegido por BIC, tiene 7 variables, un \textbf{AUC de prueba de 0,940} (IC bootstrap 0,923--0,955), accuracy de 0,894 y recall de 0,833. Sus siete odds ratios resultan estables en 2.000 remuestras bootstrap. Los factores más fuertes coinciden con la S1 y la S2: cada asignatura aprobada multiplica las odds de abandonar por 0,30 (con las inscritas fijas), y estar al día con los aranceles las multiplica por 0,08. La estrategia de imputación no cambia las conclusiones, porque las dos variables imputadas aportan poco una vez que se conoce el avance académico.
+Con los 3.630 estudiantes con desenlace conocido (39,1\,\% de abandono), construimos un modelo de alerta temprana que usa solo información disponible \textbf{al cierre del primer semestre}, como pidió la retroalimentación de la S1. Primero imputamos el 12\,\% de faltantes MCAR de la S1 con regresión lineal múltiple; la nota del primer semestre se imputó en dos partes, porque la S2 mostró que una nota 0 equivale a «sin nota». Contra los valores reales guardados en la S1, la regresión reduce el error frente a la mediana en 19\,\% (admisión) y en 82\,\% (nota). Luego comparamos tres modelos logísticos. El final, elegido por BIC, tiene 7 variables, un \textbf{AUC de prueba de 0,940} (IC bootstrap 0,923--0,955), accuracy de 0,878 y recall de 0,866. Como pidió la retroalimentación de la S2, los tres modelos ponderan las clases (peso 1,28 para el abandono). Sus siete odds ratios resultan estables en 2.000 remuestras bootstrap. Los factores más fuertes coinciden con la S1 y la S2: cada asignatura aprobada multiplica las odds de abandonar por 0,30 (con las inscritas fijas), y estar al día con los aranceles las multiplica por 0,08. La estrategia de imputación no cambia las conclusiones, porque las dos variables imputadas aportan poco una vez que se conoce el avance académico.
 
 \section{Introducción y progresión S1 \texorpdfstring{$\to$}{->} S2 \texorpdfstring{$\to$}{->} S3}
 La deserción tiene costos para el estudiante, la institución y el Estado, y detectarla a tiempo permite focalizar tutorías y apoyos (Realinho et al., 2022). Este informe cierra un proyecto en tres fases sobre los datos de Realinho et al. (2021). Cada fase fundamenta la siguiente:
@@ -192,24 +192,23 @@ Usamos 16 variables candidatas: las numéricas de ingreso (edad, admisión y not
 \toprule
 Variable & M1 · S1/S2 & M2 · Stepwise & M3 · BIC (final) \\
 \midrule
-Aprobadas 1.er sem. & 0,185 [0,158; 0,217] & 0,020 [0,013; 0,030] & 0,019 [0,013; 0,029] \\
-Inscritas 1.er sem. & --- & 6,60 [4,35; 10,01] & 8,04 [5,82; 11,11] \\
-Aranceles al día & 0,035 [0,020; 0,061] & 0,083 [0,047; 0,147] & 0,084 [0,048; 0,148] \\
-Convalidadas 1.er sem. & --- & 1,68 [1,39; 2,05] & 1,68 [1,39; 2,03] \\
-Becado & 0,322 [0,241; 0,428] & 0,463 [0,336; 0,640] & 0,447 [0,326; 0,614] \\
-Hombre & --- & 1,86 [1,41; 2,45] & 1,95 [1,49; 2,55] \\
-Deudor & --- & 3,10 [1,98; 4,86] & 3,01 [1,93; 4,69] \\
-Edad & 1,50 [1,34; 1,69] & 1,29 [1,12; 1,49] & --- \\
-Admisión & 0,776 [0,694; 0,868] & --- & --- \\
-Otras (M2) & \multicolumn{3}{l}{desplazado 1,58; sin evaluación 0,72; evaluaciones 1,29} \\
+Aprobadas 1.er sem. & 0,178 [0,152; 0,207] & 0,022 [0,014; 0,033] & 0,020 [0,013; 0,030] \\
+Inscritas 1.er sem. & --- & 5,97 [3,98; 8,97] & 7,71 [5,57; 10,67] \\
+Aranceles al día & 0,028 [0,016; 0,052] & 0,084 [0,046; 0,151] & 0,086 [0,048; 0,155] \\
+Convalidadas 1.er sem. & --- & 1,72 [1,42; 2,07] & 1,73 [1,44; 2,08] \\
+Becado & --- & 0,486 [0,359; 0,659] & 0,467 [0,347; 0,630] \\
+Hombre & --- & 1,80 [1,38; 2,35] & 1,89 [1,46; 2,46] \\
+Deudor & --- & 3,08 [1,98; 4,78] & 3,03 [1,96; 4,69] \\
+Edad & 1,62 [1,44; 1,81] & 1,40 [1,17; 1,69] & --- \\
+Otras (M2) & \multicolumn{3}{l}{desplazado 1,61; sin evaluación 0,75; evaluaciones 1,35; no soltero 0,63} \\
 \midrule
-AIC / BIC & 1.933 / 1.968 & 1.541 / 1.611 & 1.561 / \textbf{1.608} \\
+AIC / BIC & 2.124 / 2.148 & \textbf{1.634} / 1.710 & 1.656 / \textbf{1.703} \\
 \bottomrule
 \end{tabularx}
 \end{minipage}
 \end{center}
 
-La S1 y la S2 orientaron la selección, y los datos la afinaron. M1, construido solo con lo validado, ya logra un AUC de 0,907. Ambos métodos automáticos agregan las \textbf{inscritas} y las \textbf{convalidadas}: con las aprobadas fijas, cada asignatura inscrita de más es una asignatura reprobada. La edad y la admisión pierden peso cuando se conoce el avance académico. La edad sigue en M2 y sale en M3; la frecuencia con que el BIC la elige en el bootstrap es de 57\,\%.
+La S1 y la S2 orientaron la selección, y los datos la afinaron. M1, construido solo con las tres relaciones validadas, ya logra un AUC de 0,898. Ambos métodos automáticos agregan las \textbf{inscritas} y las \textbf{convalidadas}: con las aprobadas fijas, cada asignatura inscrita de más es una asignatura reprobada. La edad y la admisión pierden peso cuando se conoce el avance académico. La edad sigue en M2 y sale en M3; la frecuencia con que el BIC la elige en el bootstrap es de 56\,\%. Los AIC y BIC provienen de la verosimilitud ponderada.
 
 \subsection{Evaluación de estabilidad mediante bootstrap}
 Igual que en la S2, remuestreamos con reposición las filas de entrenamiento ($B=2.000$, semilla 42), reajustamos el modelo final con los mismos pesos de clase y construimos IC percentil (Efron y Tibshirani, 1993; Maidana, 2026a). Un parámetro se considera \emph{inestable} si su IC incluye el 0, si cambia de signo en más del 5\,\% de las remuestras o si su IC es más de 25\,\% más ancho que el de Wald.
@@ -222,20 +221,20 @@ Igual que en la S2, remuestreamos con reposición las filas de entrenamiento ($B
 \toprule
 Variable & $\hat\beta$ & IC Wald & IC bootstrap & Ancho B/W & OR por unidad & Selección BIC \\
 \midrule
-Aprobadas 1.er sem. & $-3{,}95$ & [$-4{,}35$; $-3{,}55$] & [$-4{,}42$; $-3{,}57$] & 1,06 & 0,30 / asignatura & 100\,\% \\
-Inscritas 1.er sem. & 2,08 & [1,76; 2,41] & [1,76; 2,45] & 1,07 & 2,23 / asignatura & 100\,\% \\
-Aranceles al día & $-2{,}48$ & [$-3{,}05$; $-1{,}91$] & [$-3{,}10$; $-2{,}04$] & 0,93 & 0,08 & 100\,\% \\
-Convalidadas 1.er sem. & 0,52 & [0,33; 0,71] & [0,32; 0,72] & 1,07 & 1,23 / asignatura & 96\,\% \\
-Becado & $-0{,}81$ & [$-1{,}12$; $-0{,}49$] & [$-1{,}15$; $-0{,}47$] & 1,07 & 0,45 & 98\,\% \\
-Hombre & 0,67 & [0,40; 0,94] & [0,41; 0,91] & 0,92 & 1,95 & 94\,\% \\
-Deudor & 1,10 & [0,66; 1,55] & [0,67; 1,55] & 0,99 & 3,01 & 96\,\% \\
+Aprobadas 1.er sem. & $-3{,}91$ & [$-4{,}31$; $-3{,}51$] & [$-4{,}38$; $-3{,}54$] & 1,05 & 0,30 / asignatura & 100\,\% \\
+Inscritas 1.er sem. & 2,04 & [1,72; 2,37] & [1,72; 2,40] & 1,03 & 2,19 / asignatura & 100\,\% \\
+Aranceles al día & $-2{,}45$ & [$-3{,}04$; $-1{,}86$] & [$-3{,}08$; $-2{,}00$] & 0,92 & 0,09 & 100\,\% \\
+Convalidadas 1.er sem. & 0,55 & [0,37; 0,73] & [0,35; 0,75] & 1,09 & 1,24 / asignatura & 100\,\% \\
+Becado & $-0{,}76$ & [$-1{,}06$; $-0{,}46$] & [$-1{,}11$; $-0{,}43$] & 1,15 & 0,47 & 96\,\% \\
+Hombre & 0,64 & [0,38; 0,90] & [0,38; 0,87] & 0,95 & 1,89 & 95\,\% \\
+Deudor & 1,11 & [0,67; 1,54] & [0,68; 1,56] & 1,01 & 3,03 & 97\,\% \\
 \bottomrule
 \end{tabularx}\par
 {\footnotesize\textit{Nota.} Ancho B/W: ancho del IC bootstrap dividido por el de Wald. Selección BIC: porcentaje de 200 remuestras en que el BIC vuelve a elegir la variable. Todas las variables mantienen el signo en el 100\,\% de las remuestras.}
 \end{minipage}
 \end{center}
 
-\textbf{Ningún parámetro es inestable.} Los IC bootstrap y de Wald casi coinciden, con razones de ancho entre 0,92 y 1,07, como pasó con los IC clásicos de la S2. Las siete variables se vuelven a seleccionar en al menos el 94\,\% de las remuestras. En cambio, la edad (57\,\%), el desplazamiento (42\,\%) y la admisión (14\,\%) dependen de la muestra. Esto explica por qué M2 las incluye y M3 no.
+\textbf{Ningún parámetro es inestable.} Los IC bootstrap y de Wald casi coinciden, con razones de ancho entre 0,90 y 1,15, como pasó con los IC clásicos de la S2. Las siete variables se vuelven a seleccionar en al menos el 94\,\% de las remuestras. En cambio, el desplazamiento (59\,\%), la edad (56\,\%) y la admisión (12\,\%) dependen de la muestra. Esto explica por qué M2 las incluye y M3 no.
 
 \begin{figure}[!t]
 \centering
@@ -244,7 +243,7 @@ Deudor & 1,10 & [0,66; 1,55] & [0,67; 1,55] & 0,99 & 3,01 & 96\,\% \\
 \end{figure}
 
 \subsection{Diagnóstico de supuestos}
-\textbf{Multicolinealidad.} El VIF máximo es 4,17 (inscritas), bajo el umbral de 5. Excluir el 2.º semestre evitó la colinealidad de 0,91 detectada en la S2. \textbf{Linealidad en el logit} (Box y Tidwell, 1962). Se cumple para las aprobadas ($p=0{,}30$) y las convalidadas ($p=0{,}50$), pero no para las inscritas ($p=0{,}001$): su efecto sobre el logit no es lineal. Es una limitación que podría corregirse con tramos o \emph{splines}. \textbf{Influencia} (Cook, 1977). Hay 180 observaciones (7,1\,\%) con distancia de Cook mayor que $4/n$. Son sobre todo casos que contradicen el patrón: 100 abandonaron pese a aprobar 5 o más asignaturas, 34 se titularon con 3 o menos y 20 se titularon con aranceles atrasados (la celda de 29 que la S2 marcó como influyente). Solo 15 tienen 35 años o más. Sin ellas, los coeficientes conservan su signo y crecen en magnitud, así que los OR del modelo con todos los datos son conservadores. \textbf{Residuos.} El 2,8\,\% de los residuos de Pearson supera $|3|$, y el 85\,\% de los residuos agrupados queda dentro de $\pm2$ EE (Gelman y Hill, 2007), lo que no muestra un error sistemático de calibración (Hosmer et al., 2013; Maidana, 2026b).
+\textbf{Multicolinealidad.} El VIF máximo es 4,17 (inscritas), bajo el umbral de 5. Excluir el 2.º semestre evitó la colinealidad detectada en la S2 (VIF de 6,6 con las aprobadas de ambos semestres). \textbf{Linealidad en el logit} (Box y Tidwell, 1962). Se cumple para las aprobadas ($p=0{,}30$) y las convalidadas ($p=0{,}56$), pero no para las inscritas ($p=0{,}002$): su efecto sobre el logit no es lineal. Es una limitación que podría corregirse con tramos o \emph{splines}. \textbf{Influencia} (Cook, 1977). Hay 206 observaciones (8,1\,\%) con distancia de Cook mayor que $4/n$. Son sobre todo casos que contradicen el patrón: 125 abandonaron pese a aprobar 5 o más asignaturas, 32 se titularon con 3 o menos y 20 se titularon con aranceles atrasados (la celda de 29 que la S2 marcó como influyente). Solo 15 tienen 35 años o más. Sin ellas, los coeficientes conservan su signo y crecen en magnitud, así que los OR del modelo con todos los datos son conservadores. \textbf{Residuos.} El 2,6\,\% de los residuos de Pearson supera $|3|$, y el 78\,\% de los residuos agrupados (ponderados) queda dentro de $\pm2$ EE (Gelman y Hill, 2007), sin una tendencia sistemática; la ponderación desplaza a propósito las probabilidades hacia el abandono, por lo que algunos grupos caen fuera de la banda (Hosmer et al., 2013; Maidana, 2026b).
 
 \begin{figure}[!t]
 \centering
@@ -261,15 +260,15 @@ Deudor & 1,10 & [0,66; 1,55] & [0,67; 1,55] & 0,99 & 3,01 & 96\,\% \\
 \toprule
 Modelo & $k$ & AUC entren. & AUC prueba [IC bootstrap] & AUC VC & Accuracy & Precision / Recall & F1 \\
 \midrule
-M1 · S1/S2 & 5 & 0,896 & 0,907 [0,885; 0,926] & 0,896 & 0,866 & 0,861 / 0,784 & 0,821 \\
-M2 · Stepwise & 11 & 0,929 & 0,939 [0,921; 0,954] & 0,928 & 0,894 & 0,880 / 0,845 & 0,862 \\
-\textbf{M3 · BIC} & \textbf{7} & 0,926 & \textbf{0,940 [0,923; 0,955]} & 0,926 & \textbf{0,894} & \textbf{0,890} / 0,833 & 0,861 \\
+M1 · S1/S2 & 3 & 0,891 & 0,898 [0,875; 0,918] & 0,890 & 0,860 & 0,831 / 0,805 & 0,818 \\
+M2 · Stepwise AIC & 12 & 0,929 & 0,938 [0,921; 0,954] & 0,928 & 0,891 & 0,850 / 0,876 & 0,862 \\
+\textbf{M3 · BIC} & \textbf{7} & 0,926 & \textbf{0,940 [0,923; 0,955]} & 0,926 & 0,878 & 0,829 / 0,866 & 0,847 \\
 \bottomrule
 \end{tabularx}
 \end{minipage}
 \end{center}
 
-\textbf{Modelo final: M3 (BIC).} M2 y M3 rinden igual: sus IC del AUC se superponen casi por completo y tienen el mismo accuracy. Elegimos M3 porque tiene el menor BIC, usa 4 variables menos y todas son estables. El AUC de entrenamiento (0,926) y el de prueba (0,940) son similares, así que no hay señales de sobreajuste. En la matriz de confusión de prueba, el modelo detecta 355 de los 426 abandonos (recall de 0,833); de cada 100 alertas, 89 corresponden a estudiantes que efectivamente abandonaron. \textbf{Sensibilidad.} Sin aranceles ni deuda, que la S2 advirtió que pueden registrarse \emph{después} del abandono, el AUC baja solo de 0,940 a 0,927. El modelo, por lo tanto, no depende de esa información para alertar.
+\textbf{Modelo final: M3 (BIC).} M2 y M3 rinden prácticamente igual: sus IC del AUC se superponen casi por completo y la diferencia de accuracy (0,013) está dentro del ruido de muestreo. Elegimos M3 porque tiene el menor BIC y el mayor AUC, usa 5 variables menos y todas son estables. El AUC de entrenamiento (0,926) y el de prueba (0,940) son similares, así que no hay señales de sobreajuste. En la matriz de confusión de prueba, el modelo detecta 369 de los 426 abandonos (recall de 0,866); de cada 100 alertas, 83 corresponden a estudiantes que efectivamente abandonaron. \textbf{Sensibilidad.} Sin aranceles ni deuda, que la S2 advirtió que pueden registrarse \emph{después} del abandono, el AUC baja solo de 0,940 a 0,927. El modelo, por lo tanto, no depende de esa información para alertar.
 
 \begin{figure}[!t]
 \centering
@@ -288,24 +287,24 @@ Reajustamos el modelo final, y una versión extendida con las dos variables impu
 \toprule
 Base & $n$ entren./prueba & AUC prueba & Accuracy & OR admisión$^{a}$ & OR nota 1.er sem.$^{a}$ \\
 \midrule
-Original (referencia) & 2.541 / 1.089 & 0,940 & 0,894 & 0,886 [0,781; 1,005] & 1,19 [0,89; 1,59] \\
-Eliminación & 1.959 / 849 & 0,934 & 0,885 & 0,884 [0,768; 1,017] & 1,19 [0,86; 1,66] \\
-Mediana & 2.541 / 1.089 & 0,940 & 0,894 & 0,873 [0,763; 0,998] & 1,09 [0,83; 1,43] \\
-\textbf{Regresión} & 2.541 / 1.089 & 0,940 & 0,894 & 0,879 [0,771; 1,001] & 1,23 [0,92; 1,64] \\
+Original (referencia) & 2.541 / 1.089 & 0,940 & 0,878 & 0,900 [0,797; 1,016] & 1,17 [0,88; 1,56] \\
+Eliminación & 1.959 / 849 & 0,935 & 0,878 & 0,896 [0,782; 1,027] & 1,19 [0,86; 1,64] \\
+Mediana & 2.541 / 1.089 & 0,940 & 0,878 & 0,885 [0,778; 1,006] & 1,10 [0,84; 1,44] \\
+\textbf{Regresión} & 2.541 / 1.089 & 0,940 & 0,878 & 0,893 [0,787; 1,012] & 1,21 [0,91; 1,61] \\
 \bottomrule
 \end{tabularx}\par
 {\footnotesize $^{a}$ Del modelo extendido (final + admisión + nota). Las métricas son las del modelo final.}
 \end{minipage}
 \end{center}
 
-\textbf{La estrategia de imputación no cambia las conclusiones.} El modelo final no usa las variables imputadas, así que su AUC es idéntico con las tres bases completas. La eliminación de casos pierde el 23\,\% de los datos: amplía los IC (el OR de aranceles pasa a [0,053; 0,185]) y baja el AUC a 0,934. En el modelo extendido, la regresión deja la admisión casi igual que en la base original (0,879 frente a 0,886), mientras que la mediana es la que más se aleja (0,873). En la nota, la mediana atenúa el efecto (1,09 frente a 1,19), como anticipaba la Tabla 1. \textbf{Recomendaciones:} (1) imputar por regresión, porque conserva el tamaño muestral y las correlaciones; (2) si la variable imputada entrará al modelo, usar imputación múltiple para no subestimar su varianza; (3) evaluar MAR y MNAR antes de usar estos datos en producción, porque la S2 mostró que con MNAR la admisión se sesga en +1,39 puntos.
+\textbf{La estrategia de imputación no cambia las conclusiones.} El modelo final no usa las variables imputadas, así que su AUC es idéntico con las tres bases completas. La eliminación de casos pierde el 23\,\% de los datos: amplía los IC (el OR de aranceles pasa a [0,054; 0,195]) y baja el AUC a 0,935. En el modelo extendido, la regresión deja la admisión casi igual que en la base original (0,893 frente a 0,900), mientras que la mediana es la que más se aleja (0,885). En la nota, la mediana atenúa el efecto (1,10 frente a 1,17), como anticipaba la Tabla 1. \textbf{Recomendaciones:} (1) imputar por regresión, porque conserva el tamaño muestral y las correlaciones; (2) si la variable imputada entrará al modelo, usar imputación múltiple para no subestimar su varianza; (3) evaluar MAR y MNAR antes de usar estos datos en producción, porque la S2 mostró que con MNAR la admisión se sesga en +1,39 puntos.
 
 \section{Discusión y conclusiones}
 \begin{enumerate}[nosep,leftmargin=1.4em]
 \item \textbf{El avance del primer semestre domina la predicción.} Lo que en la S1 fue un 88\,\% de abandono con 0--3 aprobadas y en la S2 una correlación robusta de $-0{,}62$, en la S3 se convierte en el predictor principal: cada asignatura aprobada multiplica las odds por 0,30, y cada inscrita sin aprobar las multiplica por 2,2.
-\item \textbf{Los factores económicos agregan información, pero no son imprescindibles.} Estar al día con los aranceles (OR 0,08) y tener beca (0,45) protegen; ser deudor eleva las odds (3,0). Sin las variables de pago, el AUC sigue en 0,927, así que una alerta basada solo en lo académico funciona.
-\item \textbf{Decisión para la institución.} Al cierre del 1.er semestre, el modelo detecta 8 de cada 10 abandonos con 89\,\% de precisión. Conviene priorizar las tutorías para quienes aprobaron pocas de las asignaturas que inscribieron, y en segundo lugar a quienes tienen deudas o pagos atrasados.
-\item \textbf{Limitaciones.} Los datos provienen de una sola institución; la relación de las inscritas no es lineal en el logit; hay 180 casos influyentes que contradicen el patrón; y estos son estudios observacionales, así que los OR describen asociaciones y no efectos causales. El atraso en los aranceles podría ser consecuencia del abandono.
+\item \textbf{Los factores económicos agregan información, pero no son imprescindibles.} Estar al día con los aranceles (OR 0,09) y tener beca (0,47) protegen; ser deudor eleva las odds (3,0). Sin las variables de pago, el AUC sigue en 0,927, así que una alerta basada solo en lo académico funciona.
+\item \textbf{Decisión para la institución.} Al cierre del 1.er semestre, el modelo detecta casi 9 de cada 10 abandonos con 83\,\% de precisión; la ponderación de clases privilegia no dejar pasar abandonos a costa de algunas falsas alarmas. Conviene priorizar las tutorías para quienes aprobaron pocas de las asignaturas que inscribieron, y en segundo lugar a quienes tienen deudas o pagos atrasados.
+\item \textbf{Limitaciones.} Los datos provienen de una sola institución; la relación de las inscritas no es lineal en el logit; hay 206 casos influyentes que contradicen el patrón; y estos son estudios observacionales, así que los OR describen asociaciones y no efectos causales. El atraso en los aranceles podría ser consecuencia del abandono.
 \end{enumerate}
 
 \section{Presentación, notebook y uso de inteligencia artificial}
