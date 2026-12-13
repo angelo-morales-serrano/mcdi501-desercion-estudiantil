@@ -69,6 +69,9 @@ sumativa-2/
   resultados/                     tablas completas en CSV
   resultados_validados.md         resultados validados y recomendaciones para la Sumativa 3
   informe/                        informe técnico de la Sumativa 2 (informe_s2.tex y .pdf)
+formativa-2/
+  Formativa2_Modelamiento_Predictivo.ipynb   regresión logística con 5 predictores de S1/S2 (Formativa 2)
+  fig_f2_*.png                    figuras generadas por el notebook
 sumativa-3/
   Sumativa3_Modelamiento_Predictivo.ipynb   notebook maestro: imputación, regresión logística y bootstrap (Sumativa 3)
   fig_s3_*.png                    figuras generadas por el notebook
