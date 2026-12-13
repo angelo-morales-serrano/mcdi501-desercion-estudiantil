@@ -139,7 +139,7 @@ Para cada variable seleccionamos cuatro predictores de la matriz de Spearman de 
 
 \begin{itemize}[nosep,leftmargin=1.2em]
 \item \textbf{Admisión} ($n=3.194$ completos): nota previa ($\rho=0{,}59$), aprobadas del 1.er semestre (0,12), orden de postulación ($-0{,}10$) y edad ($-0{,}11$). Se descartaron las inscritas y la beca porque su IC incluía el 0. $R^2=0{,}34$; RMSE de validación cruzada de 11,9 puntos, frente a una DE de 14,6.
-\item \textbf{Nota del 1.er semestre, en dos partes}. En los datos, \emph{aprobadas = 0} equivale siempre a \emph{nota = 0}. Por eso los 93 faltantes con 0 aprobadas reciben 0 por regla, y solo los 343 restantes se imputan por regresión, ajustada sobre los 2.640 con al menos una aprobada. Los predictores son las aprobadas ($\rho=0{,}36$), las evaluaciones ($-0{,}26$), la nota previa (0,30) y la edad ($-0{,}18$). $R^2=0{,}22$ y RMSE de validación cruzada de 1,20 frente a una DE de 1,35.
+\item \textbf{Nota del 1.er semestre, en dos partes}. En los datos, \emph{aprobadas = 0} equivale siempre a \emph{nota = 0}. Por eso los 93 faltantes con 0 aprobadas reciben 0 por regla, y solo los 343 restantes se imputan por regresión, ajustada sobre los 2.640 con al menos una aprobada. Los predictores son las aprobadas ($\rho=0{,}36$), las evaluaciones ($-0{,}26$), la nota previa (0,30) y la edad ($-0{,}18$). $R^2=0{,}22$ y RMSE de validación cruzada de 1,20 frente a una DE de 1,35. Una regresión única sobre toda la nota, ceros incluidos, sube el $R^2$ a 0,52, pero solo porque reproduce los ceros, y predice fuera de $[0, 20]$ en 9 de los 436 faltantes; por eso preferimos las dos partes y además acotamos.
 \end{itemize}
 
 \textbf{Supuestos.} Los residuos tienen media 0 y no se correlacionan con los ajustados. Su asimetría es baja (0,14 y 0,57), pero las colas son pesadas (curtosis 2,8 y 1,2) y la prueba de Breusch-Pagan rechaza la homocedasticidad. Esto afecta los errores estándar de la regresión, no la predicción media que usamos para imputar. Los VIF son menores que 1,3. Los imputados se acotaron al rango observado.
@@ -175,13 +175,13 @@ Mediana & 3.630 & 13,69 & 4,74 & $-0{,}480$ & 14,82 & 5,86 \\
 
 \section{Clasificación mediante regresión logística}
 \subsection{Preparación de datos informada por S1}
-Usamos 16 variables candidatas: las numéricas de ingreso (edad, admisión y nota previa), las seis del 1.er semestre (inscritas, evaluadas, aprobadas, nota, convalidadas y sin evaluación) y siete binarias. Las binarias son aranceles al día, deudor, becado, hombre, desplazado, jornada diurna y no soltero; la última codifica el estado civil, cuyas seis categorías tienen un 88\,\% de solteros. Excluimos el 2.º semestre (colinealidad 0,91 en la S2, y su información no existe al cierre del 1.º) y las variables macroeconómicas (la correlación con la inflación fue inestable en la S2). Los atípicos de la S1 son casos reales y no errores: los 389 estudiantes de 35 años o más y los 554 «sin nota». Por eso los conservamos y revisamos su influencia en la sección~3.4. La partición es 70/30 estratificada con semilla 42: 2.541 estudiantes de entrenamiento y 1.089 de prueba, ambos con 39\,\% de abandono. Las numéricas se estandarizaron con la media y la DE del entrenamiento (Maidana, 2026d).
+Usamos 16 variables candidatas: las numéricas de ingreso (edad, admisión y nota previa), las seis del 1.er semestre (inscritas, evaluadas, aprobadas, nota, convalidadas y sin evaluación) y siete binarias. Las binarias son aranceles al día, deudor, becado, hombre, desplazado, jornada diurna y no soltero; la última codifica el estado civil, cuyas seis categorías tienen un 88\,\% de solteros. Excluimos el 2.º semestre (colinealidad 0,91 en la S2: con las aprobadas de ambos semestres el VIF sube a 6,6, y esa información no existe al cierre del 1.º) y las variables macroeconómicas (la correlación con la inflación fue inestable en la S2). Los atípicos de la S1 son casos reales y no errores: los 389 estudiantes de 35 años o más y los 554 «sin nota». Por eso los conservamos y revisamos su influencia en la sección~3.4. La partición es 70/30 estratificada con semilla 42: 2.541 estudiantes de entrenamiento y 1.089 de prueba, ambos con 39\,\% de abandono. Las numéricas se estandarizaron con la media y la DE del entrenamiento (Maidana, 2026d). Como el abandono es la clase minoritaria, \textbf{ponderamos las clases} con el esquema \emph{balanced}: peso $n/(2n_k)$, que da 1,28 al abandono y 0,82 al titulado.
 
 \subsection{Selección de variables informada por S1 y S2}
 \begin{itemize}[nosep,leftmargin=1.2em]
-\item \textbf{M1 (S1 validado en S2)}: aprobadas del 1.er semestre, edad, aranceles al día, admisión y beca.
-\item \textbf{M2 (stepwise bidireccional)}: entra con $p<0{,}05$ y sale con $p>0{,}10$ (Maidana, 2026e). Selecciona 11 variables.
-\item \textbf{M3 (BIC hacia adelante)}: el BIC penaliza cada variable con $\ln n\approx7{,}8$ (Schwarz, 1978), más que el AIC (Akaike, 1974). Selecciona 7 variables: aprobadas, inscritas, aranceles, convalidadas, beca, sexo y deudor.
+\item \textbf{M1 (S1 validado en S2)}: aprobadas del 1.er semestre, edad y aranceles al día, las tres relaciones que la S2 confirmó como robustas.
+\item \textbf{M2 (stepwise bidireccional según AIC)}: en cada paso agrega o quita la variable que más baja el AIC (Akaike, 1974; Maidana, 2026e). Selecciona 12 variables.
+\item \textbf{M3 (reducido, BIC hacia adelante)}: el BIC penaliza cada variable con $\ln n\approx7{,}8$ (Schwarz, 1978), más que el AIC. Selecciona 7 variables: aprobadas, inscritas, aranceles, convalidadas, beca, sexo y deudor.
 \end{itemize}
 
 \begin{center}
@@ -212,7 +212,7 @@ AIC / BIC & 1.933 / 1.968 & 1.541 / 1.611 & 1.561 / \textbf{1.608} \\
 La S1 y la S2 orientaron la selección, y los datos la afinaron. M1, construido solo con lo validado, ya logra un AUC de 0,907. Ambos métodos automáticos agregan las \textbf{inscritas} y las \textbf{convalidadas}: con las aprobadas fijas, cada asignatura inscrita de más es una asignatura reprobada. La edad y la admisión pierden peso cuando se conoce el avance académico. La edad sigue en M2 y sale en M3; la frecuencia con que el BIC la elige en el bootstrap es de 57\,\%.
 
 \subsection{Evaluación de estabilidad mediante bootstrap}
-Igual que en la S2, remuestreamos con reposición las filas de entrenamiento ($B=2.000$, semilla 42), reajustamos el modelo final y construimos IC percentil (Efron y Tibshirani, 1993; Maidana, 2026a). Un parámetro se considera \emph{inestable} si su IC incluye el 0, si cambia de signo en más del 5\,\% de las remuestras o si su IC es más de 25\,\% más ancho que el de Wald.
+Igual que en la S2, remuestreamos con reposición las filas de entrenamiento ($B=2.000$, semilla 42), reajustamos el modelo final con los mismos pesos de clase y construimos IC percentil (Efron y Tibshirani, 1993; Maidana, 2026a). Un parámetro se considera \emph{inestable} si su IC incluye el 0, si cambia de signo en más del 5\,\% de las remuestras o si su IC es más de 25\,\% más ancho que el de Wald.
 
 \begin{center}
 \begin{minipage}{\linewidth}
