@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+
+% ===================== Codificación y fuentes =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% ===================== Página y utilidades ========================
+\usepackage[left=2.3cm,right=2.3cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{array,tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\graphicspath{{../}{../../report/}}
+\usepackage{multirow}
+
+% ===================== Etiquetas en español (sin babel) ===========
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Bibliografía}
+
+% ===================== Escala de grises (sin color) ================
+\definecolor{negro}{RGB}{0,0,0}
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{grisclaro}{RGB}{150,150,150}
+\definecolor{fillgray}{RGB}{175,175,175}
+
+% ===================== Hipervínculos (negro) =======================
+\hypersetup{colorlinks=true, linkcolor=negro, urlcolor=negro, citecolor=negro}
+
+% ===================== Estilo de títulos ===========================
+\titleformat{\section}{\large\bfseries\color{negro}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{negro}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.4em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.3em}
+
+% ===================== Pie de página ===============================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{gris}Magíster en Ciencia de Datos e Inteligencia Artificial}
+\fancyfoot[R]{\footnotesize\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ===================== Comandos del docente ========================
+\newcommand{\guia}[1]{{\small\itshape\color{gris}#1}\par\vspace{0.15em}}
+\newcommand{\resp}{{\footnotesize\itshape\color{fillgray}[\,Desarrollen aquí\,]}\par\vspace{1.1em}}
+
+% Caja de información de la evaluación (escala de grises):
+\newtcolorbox{infobox}[1][Información de la evaluación]{colback=black!3,colframe=negro,
+  fonttitle=\bfseries,coltitle=white,title={#1},boxrule=0.6pt,arc=1pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,breakable}
+
+% Caja de conexión con evaluaciones previas (gris, sin color):
+\newtcolorbox{conexionbox}[1][Conexión con evaluaciones anteriores]{colback=black!6,colframe=gris,
+  fonttitle=\bfseries,coltitle=white,title={#1},boxrule=0.6pt,arc=1pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,breakable}
+
+% ===================== Datos del grupo (COMPLETAR) ==================
+\newcommand{\proyTitulo}{\textquestiondown{}En qué se diferencian quienes abandonan la carrera y quienes se titulan?}
+\newcommand{\proyIntegrantes}{Alejandro Poirier Gómez, Angelo Morales Serrano, José Fredes Acevedo y Valentina Carvajal Jacob (Grupo 6)}
+\newcommand{\proyDataset}{Predict Students' Dropout and Academic Success (UCI 697)}
+\newcommand{\proyDocente}{Jean Paul Maidana González}
+\newcommand{\proyFecha}{Diciembre de 2026}
+\newcommand{\proyVideo}{\textit{[pendiente: enlace al video de 10 minutos]}}
+\newcommand{\proyRepo}{\url{https://github.com/angelo-morales-serrano/mcdi501-desercion-estudiantil}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+
+\begin{document}
+\pagenumbering{gobble}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.6cm}
+\includegraphics[height=3.6cm]{logo_unab.png}\\[0.9cm]
+{\footnotesize\color{gris}\MakeUppercase{Magíster en Ciencia de Datos e Inteligencia Artificial}}\\[0.15cm]
+{\footnotesize\color{grisclaro}MCDI501: Estadística Computacional para la Toma de Decisiones}\\[1.4cm]
+{\Large\bfseries\color{negro} Evaluación Sumativa 3}\\[0.45cm]
+{\large\color{negro} Modelamiento predictivo integrado}\\[0.8cm]
+{\small\itshape\color{gris} Informe técnico grupal \textperiodcentered\ 60\,\%}
+\end{center}
+
+\vspace{0.7cm}
+\begin{flushleft}
+\setlength{\extrarowheight}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{negro}}l X@{}}
+Título del proyecto: & \proyTitulo \\
+Integrantes:         & \proyIntegrantes \\
+Dataset:             & \proyDataset \\
+Docente:             & \proyDocente \\
+Fecha:               & \proyFecha \\
+Repositorio GitHub:  & \proyRepo \\
+Presentación:        & \proyVideo \\
+\end{tabularx}
+\end{flushleft}
+
+
+
+\clearpage
+\pagenumbering{arabic}
+
+\section*{Resumen ejecutivo}
+Con los 3.630 estudiantes con desenlace conocido (39,1\,\% de abandono), construimos un modelo de alerta temprana que usa solo información disponible \textbf{al cierre del primer semestre}, como pidió la retroalimentación de la S1. Primero imputamos el 12\,\% de faltantes MCAR de la S1 con regresión lineal múltiple; la nota del primer semestre se imputó en dos partes, porque la S2 mostró que una nota 0 equivale a «sin nota». Contra los valores reales guardados en la S1, la regresión reduce el error frente a la mediana en 19\,\% (admisión) y en 82\,\% (nota). Luego comparamos tres modelos logísticos. El final, elegido por BIC, tiene 7 variables, un \textbf{AUC de prueba de 0,940} (IC bootstrap 0,923--0,955), accuracy de 0,878 y recall de 0,866. Como pidió la retroalimentación de la S2, los tres modelos ponderan las clases (peso 1,28 para el abandono). Sus siete odds ratios resultan estables en 2.000 remuestras bootstrap. Los factores más fuertes coinciden con la S1 y la S2: cada asignatura aprobada multiplica las odds de abandonar por 0,30 (con las inscritas fijas), y estar al día con los aranceles las multiplica por 0,08. La estrategia de imputación no cambia las conclusiones, porque las dos variables imputadas aportan poco una vez que se conoce el avance académico.
+
+\section{Introducción y progresión S1 \texorpdfstring{$\to$}{->} S2 \texorpdfstring{$\to$}{->} S3}
+La deserción tiene costos para el estudiante, la institución y el Estado, y detectarla a tiempo permite focalizar tutorías y apoyos (Realinho et al., 2022). Este informe cierra un proyecto en tres fases sobre los datos de Realinho et al. (2021). Cada fase fundamenta la siguiente:
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{2.2cm}X X@{}}
+\toprule
+\textbf{Fase} & \textbf{Hallazgo} & \textbf{Uso en S3} \\
+\midrule
+S1 (EDA e inferencia) & Abandono de 39,1\,\%; 88,3\,\% de abandono con 0--3 aprobadas en el 1.er semestre; RR de 3,07 por aranceles atrasados; admisión con efecto pequeño ($d=-0{,}26$); 12\,\% de faltantes MCAR guardados. & Variables candidatas del modelo M1; patrón y valores reales de los faltantes. \\
+S2 (validación) & Las correlaciones de aprobadas ($\rho=-0{,}62$) y edad son robustas; las aprobadas del 1.º y 2.º semestre se correlacionan en 0,91; la inflación es inestable; los 554 ceros de nota son «sin nota»; el atraso puede ser consecuencia del abandono. & Exclusión del 2.º semestre y de las macroeconómicas; imputación en dos partes; bootstrap de coeficientes; sensibilidad sin pagos. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Manejo inteligente de datos faltantes}
+\subsection{Referencia al análisis de faltantes de S1}
+Faltan 436 valores (12,0\,\%) en el puntaje de admisión y otros 436 (12,0\,\%) en la nota del primer semestre. Los borramos al azar en la S1 con semilla 42, así que el patrón es \textbf{MCAR} por construcción. La S2 lo confirmó: tener el dato faltante no se asocia con el abandono (p de permutación de 0,64 y 0,46). Además, 50 estudiantes tienen ambas variables faltantes, frente a los 52 esperables bajo independencia. Bajo MCAR, eliminar casos no introduce sesgo, pero sí pierde el 22,6\,\% de los estudiantes (Little y Rubin, 2019).
+
+\subsection{Imputación mediante regresión lineal múltiple}
+Para cada variable seleccionamos cuatro predictores de la matriz de Spearman de la S1. Igual que en la S2, verificamos con bootstrap ($B=2.000$) que su IC del 95\,\% no contiene el 0. Solo usamos variables observadas al ingreso o en el primer semestre.
+
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item \textbf{Admisión} ($n=3.194$ completos): nota previa ($\rho=0{,}59$), aprobadas del 1.er semestre (0,12), orden de postulación ($-0{,}10$) y edad ($-0{,}11$). Se descartaron las inscritas y la beca porque su IC incluía el 0. $R^2=0{,}34$; RMSE de validación cruzada de 11,9 puntos, frente a una DE de 14,6.
+\item \textbf{Nota del 1.er semestre, en dos partes}. En los datos, \emph{aprobadas = 0} equivale siempre a \emph{nota = 0}. Por eso los 93 faltantes con 0 aprobadas reciben 0 por regla, y solo los 343 restantes se imputan por regresión, ajustada sobre los 2.640 con al menos una aprobada. Los predictores son las aprobadas ($\rho=0{,}36$), las evaluaciones ($-0{,}26$), la nota previa (0,30) y la edad ($-0{,}18$). $R^2=0{,}22$ y RMSE de validación cruzada de 1,20 frente a una DE de 1,35. Una regresión única sobre toda la nota, ceros incluidos, sube el $R^2$ a 0,52, pero solo porque reproduce los ceros, y predice fuera de $[0, 20]$ en 9 de los 436 faltantes; por eso preferimos las dos partes y además acotamos.
+\end{itemize}
+
+\textbf{Supuestos.} Los residuos tienen media 0 y no se correlacionan con los ajustados. Su asimetría es baja (0,14 y 0,57), pero las colas son pesadas (curtosis 2,8 y 1,2) y la prueba de Breusch-Pagan rechaza la homocedasticidad. Esto afecta los errores estándar de la regresión, no la predicción media que usamos para imputar. Los VIF son menores que 1,3. Los imputados se acotaron al rango observado.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig_s3_imputacion.png}
+\caption{(a) La imputación por regresión encoge la varianza de la admisión; la mediana la colapsa en un punto. (b) Contra los valores reales guardados en la S1, la regresión en dos partes sigue la diagonal y la mediana no. (c) Residuos de la regresión de admisión, sin patrón en la media.}
+\end{figure}
+
+\subsection{Comparación de estrategias de imputación}
+Como la S1 guardó los valores borrados, podemos comparar cada estrategia con la verdad, algo que en un proyecto real no es posible.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\textbf{Tabla 1}\par\textit{Estrategias de imputación frente a la base original}\par\vspace{0.3em}
+\small
+\begin{tabularx}{\linewidth}{@{}l r r r r r X@{}}
+\toprule
+Estrategia & $n$ & DE adm. & DE nota & $\rho$ nota--abandono & RMSE adm. & RMSE nota \\
+\midrule
+Original (referencia) & 3.630 & 14,61 & 5,06 & $-0{,}524$ & --- & --- \\
+Eliminación de casos & 2.808 & 14,71 & 5,01 & $-0{,}517$ & --- & --- \\
+Mediana & 3.630 & 13,69 & 4,74 & $-0{,}480$ & 14,82 & 5,86 \\
+\textbf{Regresión} & \textbf{3.630} & \textbf{13,99} & \textbf{5,05} & $\mathbf{-0{,}525}$ & \textbf{12,03} & \textbf{1,05} \\
+\bottomrule
+\end{tabularx}\par
+{\footnotesize\textit{Nota.} RMSE: error cuadrático medio entre el valor imputado y el real, sobre los 436 faltantes de cada variable.}
+\end{minipage}
+\end{center}
+
+\textbf{Elegimos la imputación por regresión} para el resto del trabajo. Es la única que conserva los 3.630 estudiantes y, a la vez, las correlaciones de la S1: la de la nota con el abandono queda en $-0{,}525$ frente a $-0{,}524$ en la base original, mientras que con la mediana se debilita a $-0{,}480$. Su costo conocido es que encoge la varianza de la admisión (13,99 frente a 14,61). La sección~4 mide si eso cambia el modelo.
+
+\section{Clasificación mediante regresión logística}
+\subsection{Preparación de datos informada por S1}
+Usamos 16 variables candidatas: las numéricas de ingreso (edad, admisión y nota previa), las seis del 1.er semestre (inscritas, evaluadas, aprobadas, nota, convalidadas y sin evaluación) y siete binarias. Las binarias son aranceles al día, deudor, becado, hombre, desplazado, jornada diurna y no soltero; la última codifica el estado civil, cuyas seis categorías tienen un 88\,\% de solteros. Excluimos el 2.º semestre (colinealidad 0,91 en la S2: con las aprobadas de ambos semestres el VIF sube a 6,6, y esa información no existe al cierre del 1.º) y las variables macroeconómicas (la correlación con la inflación fue inestable en la S2). Los atípicos de la S1 son casos reales y no errores: los 389 estudiantes de 35 años o más y los 554 «sin nota». Por eso los conservamos y revisamos su influencia en la sección~3.4. La partición es 70/30 estratificada con semilla 42: 2.541 estudiantes de entrenamiento y 1.089 de prueba, ambos con 39\,\% de abandono. Las numéricas se estandarizaron con la media y la DE del entrenamiento (Maidana, 2026d). Como el abandono es la clase minoritaria, \textbf{ponderamos las clases} con el esquema \emph{balanced}: peso $n/(2n_k)$, que da 1,28 al abandono y 0,82 al titulado.
+
+\subsection{Selección de variables informada por S1 y S2}
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item \textbf{M1 (S1 validado en S2)}: aprobadas del 1.er semestre, edad y aranceles al día, las tres relaciones que la S2 confirmó como robustas.
+\item \textbf{M2 (stepwise bidireccional según AIC)}: en cada paso agrega o quita la variable que más baja el AIC (Akaike, 1974; Maidana, 2026e). Selecciona 12 variables.
+\item \textbf{M3 (reducido, BIC hacia adelante)}: el BIC penaliza cada variable con $\ln n\approx7{,}8$ (Schwarz, 1978), más que el AIC. Selecciona 7 variables: aprobadas, inscritas, aranceles, convalidadas, beca, sexo y deudor.
+\end{itemize}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\textbf{Tabla 2}\par\textit{Odds ratios (IC de Wald del 95\,\%) de los tres modelos; numéricas por 1 DE}\par\vspace{0.3em}
+\small
+\begin{tabularx}{\linewidth}{@{}X c c c@{}}
+\toprule
+Variable & M1 · S1/S2 & M2 · Stepwise & M3 · BIC (final) \\
+\midrule
+Aprobadas 1.er sem. & 0,178 [0,152; 0,207] & 0,022 [0,014; 0,033] & 0,020 [0,013; 0,030] \\
+Inscritas 1.er sem. & --- & 5,97 [3,98; 8,97] & 7,71 [5,57; 10,67] \\
+Aranceles al día & 0,028 [0,016; 0,052] & 0,084 [0,046; 0,151] & 0,086 [0,048; 0,155] \\
+Convalidadas 1.er sem. & --- & 1,72 [1,42; 2,07] & 1,73 [1,44; 2,08] \\
+Becado & --- & 0,486 [0,359; 0,659] & 0,467 [0,347; 0,630] \\
+Hombre & --- & 1,80 [1,38; 2,35] & 1,89 [1,46; 2,46] \\
+Deudor & --- & 3,08 [1,98; 4,78] & 3,03 [1,96; 4,69] \\
+Edad & 1,62 [1,44; 1,81] & 1,40 [1,17; 1,69] & --- \\
+Otras (M2) & \multicolumn{3}{l}{desplazado 1,61; sin evaluación 0,75; evaluaciones 1,35; no soltero 0,63} \\
+\midrule
+AIC / BIC & 2.124 / 2.148 & \textbf{1.634} / 1.710 & 1.656 / \textbf{1.703} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+La S1 y la S2 orientaron la selección, y los datos la afinaron. M1, construido solo con las tres relaciones validadas, ya logra un AUC de 0,898. Ambos métodos automáticos agregan las \textbf{inscritas} y las \textbf{convalidadas}: con las aprobadas fijas, cada asignatura inscrita de más es una asignatura reprobada. La edad y la admisión pierden peso cuando se conoce el avance académico. La edad sigue en M2 y sale en M3; la frecuencia con que el BIC la elige en el bootstrap es de 56\,\%. Los AIC y BIC provienen de la verosimilitud ponderada.
+
+\subsection{Evaluación de estabilidad mediante bootstrap}
+Igual que en la S2, remuestreamos con reposición las filas de entrenamiento ($B=2.000$, semilla 42), reajustamos el modelo final con los mismos pesos de clase y construimos IC percentil (Efron y Tibshirani, 1993; Maidana, 2026a). Un parámetro se considera \emph{inestable} si su IC incluye el 0, si cambia de signo en más del 5\,\% de las remuestras o si su IC es más de 25\,\% más ancho que el de Wald.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\textbf{Tabla 3}\par\textit{Modelo final: coeficientes con IC de Wald y bootstrap, y OR en unidades originales}\par\vspace{0.3em}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l r c c r X c@{}}
+\toprule
+Variable & $\hat\beta$ & IC Wald & IC bootstrap & Ancho B/W & OR por unidad & Selección BIC \\
+\midrule
+Aprobadas 1.er sem. & $-3{,}91$ & [$-4{,}31$; $-3{,}51$] & [$-4{,}38$; $-3{,}54$] & 1,05 & 0,30 / asignatura & 100\,\% \\
+Inscritas 1.er sem. & 2,04 & [1,72; 2,37] & [1,72; 2,40] & 1,03 & 2,19 / asignatura & 100\,\% \\
+Aranceles al día & $-2{,}45$ & [$-3{,}04$; $-1{,}86$] & [$-3{,}08$; $-2{,}00$] & 0,92 & 0,09 & 100\,\% \\
+Convalidadas 1.er sem. & 0,55 & [0,37; 0,73] & [0,35; 0,75] & 1,09 & 1,24 / asignatura & 100\,\% \\
+Becado & $-0{,}76$ & [$-1{,}06$; $-0{,}46$] & [$-1{,}11$; $-0{,}43$] & 1,15 & 0,47 & 96\,\% \\
+Hombre & 0,64 & [0,38; 0,90] & [0,38; 0,87] & 0,95 & 1,89 & 95\,\% \\
+Deudor & 1,11 & [0,67; 1,54] & [0,68; 1,56] & 1,01 & 3,03 & 97\,\% \\
+\bottomrule
+\end{tabularx}\par
+{\footnotesize\textit{Nota.} Ancho B/W: ancho del IC bootstrap dividido por el de Wald. Selección BIC: porcentaje de 200 remuestras en que el BIC vuelve a elegir la variable. Todas las variables mantienen el signo en el 100\,\% de las remuestras.}
+\end{minipage}
+\end{center}
+
+\textbf{Ningún parámetro es inestable.} Los IC bootstrap y de Wald casi coinciden, con razones de ancho entre 0,90 y 1,15, como pasó con los IC clásicos de la S2. Las siete variables se vuelven a seleccionar en al menos el 94\,\% de las remuestras. En cambio, el desplazamiento (59\,\%), la edad (56\,\%) y la admisión (12\,\%) dependen de la muestra. Esto explica por qué M2 las incluye y M3 no.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_s3_bootstrap_or.png}
+\caption{Odds ratios del modelo final (escala logarítmica; las numéricas por 1 DE). En color, el IC bootstrap; en gris, el de Wald. Ningún intervalo cruza OR = 1.}
+\end{figure}
+
+\subsection{Diagnóstico de supuestos}
+\textbf{Multicolinealidad.} El VIF máximo es 4,17 (inscritas), bajo el umbral de 5. Excluir el 2.º semestre evitó la colinealidad detectada en la S2 (VIF de 6,6 con las aprobadas de ambos semestres). \textbf{Linealidad en el logit} (Box y Tidwell, 1962). Se cumple para las aprobadas ($p=0{,}30$) y las convalidadas ($p=0{,}56$), pero no para las inscritas ($p=0{,}002$): su efecto sobre el logit no es lineal. Es una limitación que podría corregirse con tramos o \emph{splines}. \textbf{Influencia} (Cook, 1977). Hay 206 observaciones (8,1\,\%) con distancia de Cook mayor que $4/n$. Son sobre todo casos que contradicen el patrón: 125 abandonaron pese a aprobar 5 o más asignaturas, 32 se titularon con 3 o menos y 20 se titularon con aranceles atrasados (la celda de 29 que la S2 marcó como influyente). Solo 15 tienen 35 años o más. Sin ellas, los coeficientes conservan su signo y crecen en magnitud, así que los OR del modelo con todos los datos son conservadores. \textbf{Residuos.} El 2,6\,\% de los residuos de Pearson supera $|3|$, y el 78\,\% de los residuos agrupados (ponderados) queda dentro de $\pm2$ EE (Gelman y Hill, 2007), sin una tendencia sistemática; la ponderación desplaza a propósito las probabilidades hacia el abandono, por lo que algunos grupos caen fuera de la banda (Hosmer et al., 2013; Maidana, 2026b).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig_s3_diagnostico.png}
+\caption{Diagnóstico del modelo final: (a) VIF; (b) residuos agrupados en 40 grupos con banda de $\pm2$ EE; (c) distancia de Cook con umbral $4/n$.}
+\end{figure}
+
+\subsection{Evaluación de desempeño predictivo}
+\begin{center}
+\begin{minipage}{\linewidth}
+\textbf{Tabla 4}\par\textit{Desempeño en prueba ($n=1.089$, umbral 0,5) y validación cruzada estratificada (5 particiones)}\par\vspace{0.3em}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l c c X c c c c@{}}
+\toprule
+Modelo & $k$ & AUC entren. & AUC prueba [IC bootstrap] & AUC VC & Accuracy & Precision / Recall & F1 \\
+\midrule
+M1 · S1/S2 & 3 & 0,891 & 0,898 [0,875; 0,918] & 0,890 & 0,860 & 0,831 / 0,805 & 0,818 \\
+M2 · Stepwise AIC & 12 & 0,929 & 0,938 [0,921; 0,954] & 0,928 & 0,891 & 0,850 / 0,876 & 0,862 \\
+\textbf{M3 · BIC} & \textbf{7} & 0,926 & \textbf{0,940 [0,923; 0,955]} & 0,926 & 0,878 & 0,829 / 0,866 & 0,847 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+\textbf{Modelo final: M3 (BIC).} M2 y M3 rinden prácticamente igual: sus IC del AUC se superponen casi por completo y la diferencia de accuracy (0,013) está dentro del ruido de muestreo. Elegimos M3 porque tiene el menor BIC y el mayor AUC, usa 5 variables menos y todas son estables. El AUC de entrenamiento (0,926) y el de prueba (0,940) son similares, así que no hay señales de sobreajuste. En la matriz de confusión de prueba, el modelo detecta 369 de los 426 abandonos (recall de 0,866); de cada 100 alertas, 83 corresponden a estudiantes que efectivamente abandonaron. \textbf{Sensibilidad.} Sin aranceles ni deuda, que la S2 advirtió que pueden registrarse \emph{después} del abandono, el AUC baja solo de 0,940 a 0,927. El modelo, por lo tanto, no depende de esa información para alertar.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig_s3_desempeno.png}
+\caption{(a) Curvas ROC de los tres modelos en prueba. (b)--(c) Matrices de confusión del modelo final en entrenamiento y prueba.}
+\end{figure}
+
+\section{Análisis comparativo del impacto de la imputación}
+Reajustamos el modelo final, y una versión extendida con las dos variables imputadas, sobre las cuatro bases y con la misma partición. En la eliminación de casos se pierden las filas con faltantes.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\textbf{Tabla 5}\par\textit{Impacto de la estrategia de imputación (OR por 1 DE con IC de Wald)}\par\vspace{0.3em}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l c c c X X@{}}
+\toprule
+Base & $n$ entren./prueba & AUC prueba & Accuracy & OR admisión$^{a}$ & OR nota 1.er sem.$^{a}$ \\
+\midrule
+Original (referencia) & 2.541 / 1.089 & 0,940 & 0,878 & 0,900 [0,797; 1,016] & 1,17 [0,88; 1,56] \\
+Eliminación & 1.959 / 849 & 0,935 & 0,878 & 0,896 [0,782; 1,027] & 1,19 [0,86; 1,64] \\
+Mediana & 2.541 / 1.089 & 0,940 & 0,878 & 0,885 [0,778; 1,006] & 1,10 [0,84; 1,44] \\
+\textbf{Regresión} & 2.541 / 1.089 & 0,940 & 0,878 & 0,893 [0,787; 1,012] & 1,21 [0,91; 1,61] \\
+\bottomrule
+\end{tabularx}\par
+{\footnotesize $^{a}$ Del modelo extendido (final + admisión + nota). Las métricas son las del modelo final.}
+\end{minipage}
+\end{center}
+
+\textbf{La estrategia de imputación no cambia las conclusiones.} El modelo final no usa las variables imputadas, así que su AUC es idéntico con las tres bases completas. La eliminación de casos pierde el 23\,\% de los datos: amplía los IC (el OR de aranceles pasa a [0,054; 0,195]) y baja el AUC a 0,935. En el modelo extendido, la regresión deja la admisión casi igual que en la base original (0,893 frente a 0,900), mientras que la mediana es la que más se aleja (0,885). En la nota, la mediana atenúa el efecto (1,10 frente a 1,17), como anticipaba la Tabla 1. \textbf{Recomendaciones:} (1) imputar por regresión, porque conserva el tamaño muestral y las correlaciones; (2) si la variable imputada entrará al modelo, usar imputación múltiple para no subestimar su varianza; (3) evaluar MAR y MNAR antes de usar estos datos en producción, porque la S2 mostró que con MNAR la admisión se sesga en +1,39 puntos.
+
+\section{Discusión y conclusiones}
+\begin{enumerate}[nosep,leftmargin=1.4em]
+\item \textbf{El avance del primer semestre domina la predicción.} Lo que en la S1 fue un 88\,\% de abandono con 0--3 aprobadas y en la S2 una correlación robusta de $-0{,}62$, en la S3 se convierte en el predictor principal: cada asignatura aprobada multiplica las odds por 0,30, y cada inscrita sin aprobar las multiplica por 2,2.
+\item \textbf{Los factores económicos agregan información, pero no son imprescindibles.} Estar al día con los aranceles (OR 0,09) y tener beca (0,47) protegen; ser deudor eleva las odds (3,0). Sin las variables de pago, el AUC sigue en 0,927, así que una alerta basada solo en lo académico funciona.
+\item \textbf{Decisión para la institución.} Al cierre del 1.er semestre, el modelo detecta casi 9 de cada 10 abandonos con 83\,\% de precisión; la ponderación de clases privilegia no dejar pasar abandonos a costa de algunas falsas alarmas. Conviene priorizar las tutorías para quienes aprobaron pocas de las asignaturas que inscribieron, y en segundo lugar a quienes tienen deudas o pagos atrasados.
+\item \textbf{Limitaciones.} Los datos provienen de una sola institución; la relación de las inscritas no es lineal en el logit; hay 206 casos influyentes que contradicen el patrón; y estos son estudios observacionales, así que los OR describen asociaciones y no efectos causales. El atraso en los aranceles podría ser consecuencia del abandono.
+\end{enumerate}
+
+\section{Presentación, notebook y uso de inteligencia artificial}
+La presentación de 10 minutos está en \proyVideo. Recorre el problema, la metodología integrada, los resultados y las recomendaciones, con énfasis en la progresión S1 $\to$ S2 $\to$ S3. El \href{https://github.com/angelo-morales-serrano/mcdi501-desercion-estudiantil/blob/main/sumativa-3/Sumativa3_Modelamiento_Predictivo.ipynb}{notebook maestro} se ejecuta de principio a fin con semilla 42 y guarda todas las tablas en \texttt{sumativa-3/resultados/}. El análisis usa NumPy, pandas, SciPy, statsmodels, scikit-learn y Matplotlib, en las versiones fijadas en \texttt{requirements.txt} (Matplotlib Development Team, s.\,f.; NumPy Developers, s.\,f.; pandas Development Team, s.\,f.; Pedregosa et al., 2011; Seabold y Perktold, 2010; SciPy Developers, s.\,f.). El equipo utilizó Claude (Anthropic) para estudiar contenidos y apoyar el código y la documentación; los integrantes revisaron y verificaron los resultados.
+
+\section{Bibliografía (APA 7)}
+{\setlength{\parindent}{0pt}\setlength{\parskip}{0.2em}\small
+\hangindent=1.27cm\hangafter=1 Akaike, H. (1974). A new look at the statistical model identification. \textit{IEEE Transactions on Automatic Control, 19}(6), 716--723.\par
+\hangindent=1.27cm\hangafter=1 Box, G. E. P., \& Tidwell, P. W. (1962). Transformation of the independent variables. \textit{Technometrics, 4}(4), 531--550.\par
+\hangindent=1.27cm\hangafter=1 Cook, R. D. (1977). Detection of influential observation in linear regression. \textit{Technometrics, 19}(1), 15--18.\par
+\hangindent=1.27cm\hangafter=1 Efron, B., \& Tibshirani, R. J. (1993). \textit{An introduction to the bootstrap}. Chapman \& Hall.\par
+\hangindent=1.27cm\hangafter=1 Gelman, A., \& Hill, J. (2007). \textit{Data analysis using regression and multilevel/hierarchical models}. Cambridge University Press.\par
+\hangindent=1.27cm\hangafter=1 Hosmer, D. W., Lemeshow, S., \& Sturdivant, R. X. (2013). \textit{Applied logistic regression} (3rd ed.). Wiley.\par
+\hangindent=1.27cm\hangafter=1 Little, R. J. A., \& Rubin, D. B. (2019). \textit{Statistical analysis with missing data} (3rd ed.). Wiley.\par
+\hangindent=1.27cm\hangafter=1 Maidana, J. P. (2026a). \textit{Bootstrap para intervalos de confianza} [Apunte]. Universidad Andrés Bello.\par
+\hangindent=1.27cm\hangafter=1 Maidana, J. P. (2026b). \textit{Diagnóstico de supuestos del modelo} [Apunte]. Universidad Andrés Bello.\par
+\hangindent=1.27cm\hangafter=1 Maidana, J. P. (2026c). \textit{Fundamentos de regresión logística} [Apunte]. Universidad Andrés Bello.\par
+\hangindent=1.27cm\hangafter=1 Maidana, J. P. (2026d). \textit{Preparación de datos para modelamiento} [Apunte]. Universidad Andrés Bello.\par
+\hangindent=1.27cm\hangafter=1 Maidana, J. P. (2026e). \textit{Selección de variables y comparación de modelos} [Apunte]. Universidad Andrés Bello.\par
+\hangindent=1.27cm\hangafter=1 Matplotlib Development Team. (s.\,f.). \textit{Matplotlib} (Versión 3.11.2) [Software]. \url{https://matplotlib.org}\par
+\hangindent=1.27cm\hangafter=1 NumPy Developers. (s.\,f.). \textit{NumPy} (Versión 2.5.5) [Software]. \url{https://numpy.org}\par
+\hangindent=1.27cm\hangafter=1 pandas Development Team. (s.\,f.). \textit{pandas} (Versión 3.1.1) [Software]. \url{https://pandas.pydata.org}\par
+\hangindent=1.27cm\hangafter=1 Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., \& Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research, 12}, 2825--2830.\par
+\hangindent=1.27cm\hangafter=1 Realinho, V., Machado, J., Baptista, L., \& Martins, M. V. (2022). Predicting student dropout and academic success. \textit{Data, 7}(11), Article 146. \url{https://doi.org/10.3390/data7110146}\par
+\hangindent=1.27cm\hangafter=1 Realinho, V., Vieira Martins, M., Machado, J., \& Baptista, L. (2021). \textit{Predict students' dropout and academic success} [Conjunto de datos]. UCI Machine Learning Repository. \url{https://doi.org/10.24432/C5MC89}\par
+\hangindent=1.27cm\hangafter=1 Schwarz, G. (1978). Estimating the dimension of a model. \textit{The Annals of Statistics, 6}(2), 461--464.\par
+\hangindent=1.27cm\hangafter=1 Seabold, S., \& Perktold, J. (2010). Statsmodels: Econometric and statistical modeling with Python. En S. van der Walt \& J. Millman (Eds.), \textit{Proceedings of the 9th Python in Science Conference} (pp. 92--96).\par
+\hangindent=1.27cm\hangafter=1 SciPy Developers. (s.\,f.). \textit{SciPy} (Versión 1.18.1) [Software]. \url{https://scipy.org}\par}
+
+\end{document}

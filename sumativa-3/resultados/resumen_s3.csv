@@ -1,0 +1,13 @@
+,valor
+imputados_admision,436
+imputados_nota,436
+nota_cero_por_regla,93
+R2_imp_admision,0.3417266482736948
+R2_imp_nota,0.21674549795578069
+modelo_final,M3 · BIC
+variables_final,"aprobadas_1s, inscritas_1s, aranceles_al_dia, convalidadas_1s, becado, deudor, hombre"
+AUC_test_final,0.9395902817609528
+AUC_test_sin_pagos,0.9270211515447637
+parametros_inestables,ninguno
+VIF_max_final,4.169555909090113
+influyentes_cook,206

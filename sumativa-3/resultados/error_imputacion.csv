@@ -1,0 +1,5 @@
+estrategia,variable,RMSE,MAE,sesgo
+Mediana,Admisión,14.8155,11.17,-1.66261
+Mediana,Nota 1.er sem.,5.85864,3.53032,2.39123
+Regresión,Admisión,12.0279,8.39166,-1.29871
+Regresión,Nota 1.er sem.,1.05246,0.755004,0.0585487

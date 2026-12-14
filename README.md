@@ -69,9 +69,15 @@ sumativa-2/
   resultados/                     tablas completas en CSV
   resultados_validados.md         resultados validados y recomendaciones para la Sumativa 3
   informe/                        informe técnico de la Sumativa 2 (informe_s2.tex y .pdf)
+formativa-2/
+  Formativa2_Modelamiento_Predictivo.ipynb   regresión logística con 5 predictores de S1/S2 (Formativa 2)
+  fig_f2_*.png                    figuras generadas por el notebook
+sumativa-3/
+  Sumativa3_Modelamiento_Predictivo.ipynb   notebook maestro: imputación, regresión logística y bootstrap (Sumativa 3)
+  fig_s3_*.png                    figuras generadas por el notebook
+  resultados/                     tablas completas en CSV (imputación, modelos, bootstrap, diagnóstico, impacto)
+  informe/                        informe final integrado (informe_s3.tex y .pdf)
 ```
- 
-La carpeta de la Sumativa 3 se agregará a medida que avance el curso.
  
 ## Cómo reproducir
  
@@ -104,7 +110,7 @@ Necesitas **Python 3.10 o superior** y **Git**.
    jupyter lab
    ```
  
-6. Abrir `formativa-1/Formativa1_Desercion_Codigo.ipynb` o `sumativa-1/Sumativa1_Desercion_Codigo.ipynb` o `sumativa-2/Sumativa2_Validacion_Remuestreo.ipynb` y ejecutar *Kernel → Restart Kernel and Run All Cells*.
+6. Abrir el notebook de la evaluación (`formativa-1/`, `sumativa-1/`, `sumativa-2/` o `sumativa-3/`) y ejecutar *Kernel → Restart Kernel and Run All Cells*.
    La primera ejecución crea los archivos de `data/processed/` y regenera las figuras `fig_*.png`.
 
 ### Sumativa 2
@@ -129,6 +135,29 @@ Para compilar el informe (desde `sumativa-2/informe/`, con `pdflatex` o `tectoni
 
 ```bash
 pdflatex informe_s2.tex
+```
+
+### Sumativa 3
+
+| Sección del notebook | Método | Se apoya en |
+|---|---|---|
+| 1 | Faltantes: referencia a la S1, imputación por regresión lineal múltiple (nota en dos partes) y comparación de 3 estrategias contra los valores reales | Faltantes MCAR de la S1; pruebas MCAR y «nota 0 = sin nota» de la S2 |
+| 2.1–2.2 | Preparación (variables disponibles al cierre del 1.er semestre, partición 70/30) y 3 modelos logísticos: S1/S2, stepwise y BIC | Retroalimentación de la S1; correlaciones robustas y colinealidad 0,91 de la S2 |
+| 2.3 | Desempeño: matrices de confusión, métricas, ROC/AUC, validación cruzada e IC bootstrap del AUC | Recomendación 5 de la S2 |
+| 2.4 | Bootstrap de coeficientes y odds ratios (B = 2.000) y frecuencia de selección | Bootstrap de la S2 |
+| 2.5 | Diagnóstico: VIF, Box-Tidwell, distancia de Cook y residuos agrupados | Casos influyentes de la S2 |
+| 3 | Impacto de la estrategia de imputación en el modelo final | Imputación de la sección 1 |
+
+Para ejecutar el notebook sin abrir Jupyter (tarda cerca de un minuto y medio):
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace sumativa-3/Sumativa3_Modelamiento_Predictivo.ipynb
+```
+
+Para compilar el informe final (desde `sumativa-3/informe/`):
+
+```bash
+pdflatex informe_s3.tex
 ```
 
 ## Cómo trabajamos
