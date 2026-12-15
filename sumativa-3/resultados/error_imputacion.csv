@@ -1,5 +1,5 @@
-estrategia,variable,RMSE,MAE,sesgo
-Mediana,Admisión,14.8155,11.17,-1.66261
-Mediana,Nota 1.er sem.,5.85864,3.53032,2.39123
-Regresión,Admisión,12.0279,8.39166,-1.29871
-Regresión,Nota 1.er sem.,1.05246,0.755004,0.0585487
+estrategia,variable,RMSE,MAE,sesgo,n_prueba,RMSE_prueba
+Mediana,Admisión,14.8046,11.1713,-1.56261,133,14.8588
+Mediana,Nota 1.er sem.,5.85894,3.53039,2.39194,121,5.95797
+Regresión,Admisión,12.0157,8.40745,-1.15515,133,11.6503
+Regresión,Nota 1.er sem.,1.05227,0.754943,0.0680412,121,0.987945
