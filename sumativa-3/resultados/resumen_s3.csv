@@ -2,7 +2,7 @@
 imputados_admision,436
 imputados_nota,436
 nota_cero_por_regla,93
-R2_imp_admision,0.32833657731759935
+R2_imp_admision,0.3283365773175988
 R2_imp_nota,0.20901398656158676
 modelo_final,M3 · BIC
 variables_final,"aprobadas_1s, inscritas_1s, aranceles_al_dia, convalidadas_1s, becado, deudor, hombre"
